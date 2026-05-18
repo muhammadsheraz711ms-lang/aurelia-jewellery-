@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELIA | Timeless Luxury Jewelry</title>
+    
+    <!-- Meta Tags for SEO -->
+    <meta name="description" content="Discover AURELIA's exquisite collection of handcrafted, ethically sourced luxury jewelry. Timeless rings, necklaces, and bracelets crafted for perfection.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & CORE STYLES --- */
+        :root {
+            --primary: #0a0a0a;
+            --accent: #c9a84c;
+            --accent-hover: #b0913b;
+            --bg-light: #f8f4ef;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-muted: #666666;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-family: var(--font-body);
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 4rem;
+        }
+
+        @media (max-width: 1024px) { .container { padding: 0 2rem; } }
+        @media (max-width: 768px) { .container { padding: 0 1.5rem; } }
+
+        /* --- REUSABLE COMPONENTS --- */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 100%;
+            background-color: var(--accent);
+            z-index: -1;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover::before {
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            border-color: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 1px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        .btn-outline-dark {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline-dark:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .section-padding {
+            padding: 7.5rem 0;
+        }
+        @media (max-width: 768px) { .section-padding { padding: 4.5rem 0; } }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 1rem;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background-color: var(--accent);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Scroll Animation Triggers */
+        .fade-in-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-element.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- URGENCY BANNER --- */
+        .urgency-banner {
+            background-color: var(--accent);
+            color: var(--primary);
+            text-align: center;
+            padding: 0.6rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        /* --- STICKY NAVIGATION --- */
+        .header-wrapper {
+            position: fixed;
+            top: 35px;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header {
+            width: 100%;
+            background-color: transparent;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--white);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 400;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; width: 0; height: 1px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            color: var(--white);
+        }
+
+        .header-icon {
+            font-size: 1.2rem;
+            position: relative;
+            background: none;
+            border: none;
+            color: inherit;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--accent);
+            color: var(--primary);
+            font-size: 0.7rem;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            width: 25px;
+        }
+
+        .hamburger span {
+            width: 100%;
+            height: 2px;
+            background-color: var(--white);
+            transition: var(--transition);
+        }
+
+        /* Scrolled Header State */
+        .header-scrolled {
+            top: 0;
+        }
+
+        .header-scrolled header {
+            background-color: var(--primary);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+        }
+
+        .header-scrolled .logo, .header-scrolled .header-actions {
+            color: var(--white);
+        }
+
+        .header-scrolled .nav-links a {
+            color: var(--white);
+        }
+
+        .header-scrolled .hamburger span {
+            background-color: var(--white);
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            height: 100vh;
+            min-height: 650px;
+            background: linear-gradient(rgba(10, 10, 10, 0.45), rgba(10, 10, 10, 0.45)), 
+                        url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            position: relative;
+            color: var(--white);
+        }
+
+        .hero-content {
+            max-width: 700px;
+            position: relative;
+        }
+
+        .social-proof-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .social-proof-badge i {
+            animation: sparkle 2s infinite ease-in-out;
+        }
+
+        #hero h1 {
+            font-size: 4rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            animation: fadeIn .8s ease-out;
+        }
+
+        #hero p {
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); filter: drop-shadow(0 0 5px var(--accent)); }
+        }
+
+        /* --- TRUST BAR --- */
+        .trust-bar {
+            background-color: var(--bg-light);
+            padding: 2.5rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .trust-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .trust-item i {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .trust-item span {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        /* --- FEATURED COLLECTIONS --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem 2rem;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 4/5;
+            background-color: #f0f0f0;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .product-card:hover .product-img-wrapper img {
+            transform: scale(1.06);
+        }
+
+        .product-card:hover {
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            transform: translateY(-5px);
+        }
+
+        /* Glow border setup */
+        .product-card::after {
+            content: '';
+            position: absolute;
+            top:0; left:0; width:100%; height:100%;
+            border: 1px solid var(--accent);
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            z-index: 2;
+        }
+        .product-card:hover::after {
+            opacity: 1;
+        }
+
+        .badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            z-index: 3;
+        }
+
+        .badge.alert {
+            background-color: #a72c2c;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--white);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            color: var(--text-dark);
+            z-index: 3;
+        }
+
+        .wishlist-btn.active i {
+            color: #bd2130;
+            font-weight: 900;
+        }
+
+        .product-info {
+            padding: 0 0.5rem 1.5rem 0.5rem;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            font-style: italic;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-img img {
+            box-shadow: 20px 20px 0px var(--bg-light);
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        /* --- WHY CHOOSE US --- */
+        .why-us {
+            background-color: var(--bg-light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+        }
+
+        .feature-block {
+            background-color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .feature-block:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .feature-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            background-color: var(--bg-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .feature-block h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-block p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials-track {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border: 1px solid #eee;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem auto;
+        }
+
+        .client-name {
+            font-family: var(--font-heading);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* --- INSTAGRAM STRIP --- */
+        .instagram-strip {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            width: 100%;
+        }
+
+        .insta-tile {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+        }
+
+        .insta-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .insta-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(10,10,10,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.8rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .insta-tile:hover img {
+            transform: scale(1.1);
+        }
+
+        .insta-tile:hover .insta-overlay {
+            opacity: 1;
+        }
+
+        /* --- NEWSLETTER --- */
+        .newsletter-section {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            border-top: 1px solid var(--accent);
+        }
+
+        .newsletter-box {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-box h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-box p {
+            color: var(--bg-light);
+            opacity: 0.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            background-color: rgba(255,255,255,0.05);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 1rem;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .newsletter-form button {
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 0 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .newsletter-form button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .trust-text {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #050505;
+            color: rgba(255,255,255,0.7);
+            padding: 5rem 0 2rem 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            margin-bottom: 1.8rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .footer-logo {
+            color: var(--white);
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-socials a {
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+        }
+
+        .footer-socials a:hover {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: var(--primary);
+        }
+
+        .bottom-bar {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        .payment-icons {
+            display: flex;
+            gap: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* --- STICKY SHOP CTA --- */
+        .sticky-shop-cta {
+            position: fixed;
+            bottom: 2rem;
+            right: -200px;
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 1rem 2rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 999;
+            transition: right 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sticky-shop-cta.visible {
+            right: 2rem;
+        }
+
+        .sticky-shop-cta:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        .toast-container {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            z-index: 2000;
+        }
+
+        .toast {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-left: 4px solid var(--accent);
+            margin-bottom: 0.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: slideInLeft 0.4s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* --- EXIT INTENT MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.75);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-box {
+            background-color: var(--white);
+            max-width: 550px;
+            width: 90%;
+            padding: 3.5rem 3rem;
+            text-align: center;
+            position: relative;
+            border: 2px solid var(--accent);
+            transform: translateY(50px);
+            transition: transform 0.4s ease;
+        }
+
+        .modal-overlay.active .modal-box {
+            transform: translateY(0);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        .modal-box h3 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-box p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+        @media (max-width: 1440px) {
+            .product-grid { gap: 2rem 1.5rem; }
+        }
+
+        @media (max-width: 1024px) {
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .testimonials-track { grid-template-columns: 1fr; gap: 2rem; }
+            .instagram-strip { grid-template-columns: repeat(3, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .header-wrapper { top: 0; }
+            .urgency-banner { font-size: 0.75rem; }
+            #hero h1 { font-size: 2.8rem; }
+            .hero-btns { flex-direction: column; gap: 1rem; }
+            .trust-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 1rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .about-img { order: -1; }
+            
+            /* Mobile Nav Logic */
+            .nav-links {
+                position: fixed;
+                top: 0; left: -100%; width: 80%; height: 100vh;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 6rem 2rem;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            .nav-links.active { left: 0; }
+            .hamburger { display: flex; z-index: 1000; }
+            .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(6px, 6px); }
+            .hamburger.active span:nth-child(2) { opacity: 0; }
+            .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+            header .btn { display: none; } /* Hide CTA on mobile header */
+        }
+
+        @media (max-width: 480px) {
+            .product-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .instagram-strip { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr; }
+            .bottom-bar { flex-direction: column; gap: 1.5rem; text-align: center; }
+            .newsletter-form { flex-direction: column; gap: 1rem; }
+            .newsletter-form button { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Urgency Banner -->
+    <div class="urgency-banner">
+        Free gift with orders over $200 — Limited time only! 🎁
+    </div>
+
+    <!-- Sticky Navigation Wrapper -->
+    <div class="header-wrapper" id="headerWrapper">
+        <header>
+            <div class="container">
+                <button class="hamburger" id="menuToggle" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <a href="#" class="logo">AURELIA</a>
+                
+                <nav>
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#collections">Collections</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <button class="header-icon" aria-label="Favorites">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <button class="header-icon" aria-label="Shopping Cart">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                    <a href="#collections" class="btn btn-secondary" style="padding: 0.6rem 1.5rem; font-size: 0.75rem;">Shop Now</a>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="social-proof-badge">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>Loved by 12,000+ customers worldwide</span>
+                </div>
+                <h1>Timeless Beauty, Crafted For You</h1>
+                <p>Indulge in precision-cut fine jewelry designed to celebrate your life's most unforgettable chapters. Heritage craftsmanship meets modern elegance.</p>
+                <div class="hero-btns">
+                    <a href="#collections" class="btn btn-primary">Explore Collections</a>
+                    <a href="#contact" class="btn btn-secondary">Book a Consultation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+        <div class="container">
+            <div class="trust-grid">
+                <div class="trust-item">
+                    <i class="fa-solid fa-ribbon"></i>
+                    <span>Certified Authentic</span>
+                </div>
+                <div class="trust-item">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    <span>Free Shipping Over $150</span>
+                </div>
+                <div class="trust-item">
+                    <i class="fa-solid fa-arrow-rotate-left"></i>
+                    <span>30-Day Returns</span>
+                </div>
+                <div class="trust-item">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Lifetime Warranty</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Collections Grid -->
+    <section id="collections" class="section-padding fade-in-element">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Signature Collection</h2>
+                <p>Curated masterpieces designed to capture every gaze</p>
+            </div>
+            
+            <div class="product-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="badge">Best Seller</span>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+                        <img data-src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3C/svg%3E" alt="Aurelia Diamond Solitaire Ring" class="lazy-img">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Aurelia Solitaire</h3>
+                        <p class="product-desc">18k Yellow Gold, 1.5 Carat Diamond</p>
+                        <p class="product-price">$2,450</p>
+                        <button class="add-to-cart-btn" data-id="1" data-name="Aurelia Solitaire">Add To Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="badge">New Arrival</span>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+                        <img data-src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3C/svg%3E" alt="Infinity Chain Pendant" class="lazy-img">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Infinity Pendant</h3>
+                        <p class="product-desc">White Gold Diamond Cluster Necklace</p>
+                        <p class="product-price">$1,890</p>
+                        <button class="add-to-cart-btn" data-id="2" data-name="Infinity Pendant">Add To Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="badge alert">Only 3 Left</span>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+                        <img data-src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3C/svg%3E" alt="Elysian Drop Earrings" class="lazy-img">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Elysian Drops</h3>
+                        <p class="product-desc">Classic Drop Pearl and Diamond Settings</p>
+                        <p class="product-price">$1,200</p>
+                        <button class="add-to-cart-btn" data-id="3" data-name="Elysian Drops">Add To Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+                        <img data-src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3C/svg%3E" alt="Aurora Tennis Bracelet" class="lazy-img">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Aurora Tennis Bracelet</h3>
+                        <p class="product-desc">Platinum Infused 3-Carat Continuous Set</p>
+                        <p class="product-price">$3,800</p>
+                        <button class="add-to-cart-btn" data-id="4" data-name="Aurora Tennis Cuff">Add To Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="badge">Best Seller</span>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+                        <img data-src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=600&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3C/svg%3E" alt="Minimalist Gold Band Duo" class="lazy-img">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Empress Band Stack</h3>
+                        <p class="product-desc">Sculpted Chevron Stackable 14k Bands</p>
+                        <p class="product-price">$950</p>
+                        <button class="add-to-cart-btn" data-id="5" data-name="Empress Band Stack">Add To Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <span class="badge">New Arrival</span>
+                        <button class="wishlist-btn" aria-label="Add to wishlist"><i class="fa-regular fa-heart"></i></button>
+                        <img data-src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?auto=format&fit=crop&w=600&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3C/svg%3E" alt="Sapphire Monarch Amulet" class="lazy-img">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Monarch Amulet</h3>
+                        <p class="product-desc">Deep Royal Sapphire Framed in Gold</p>
+                        <p class="product-price">$3,100</p>
+                        <button class="add-to-cart-btn" data-id="6" data-name="Monarch Amulet">Add To Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Story Section -->
+    <section id="about" class="section-padding fade-in-element" style="background-color: #fafafa;">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img">
+                    <img data-src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3C/svg%3E" alt="Master Jeweler working on piece" class="lazy-img">
+                </div>
+                <div class="about-content">
+                    <h2>Our Story</h2>
+                    <p>Founded with a vision to marry old-world heritage structural methods with hyper-minimalist contemporary architecture, AURELIA has defined premium ornamentation for over three generations.</p>
+                    <p>Every single gemstone is structural poetry—individually hand-curated, precision-mapped, and mounted securely by master atelier goldsmiths. We don't believe in fast luxury; we produce legacy items crafted to traverse generations.</p>
+                    <a href="#collections" class="btn btn-outline-dark" style="margin-top: 1rem;">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-us section-padding fade-in-element">
+        <div class="container">
+            <div class="section-header">
+                <h2>The Aurelia Standard</h2>
+                <p>Uncompromising principles behind every masterpieces</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-block">
+                    <div class="feature-icon-wrapper"><i class="fa-solid fa-gem"></i></div>
+                    <h3>Handcrafted Quality</h3>
+                    <p>Forged entirely by hand, minimizing machine processes to guarantee unique structural integrity.</p>
+                </div>
+                <div class="feature-block">
+                    <div class="feature-icon-wrapper"><i class="fa-solid fa-earth-americas"></i></div>
+                    <h3>Ethically Sourced</h3>
+                    <p>100% traceably conflict-free diamonds compliance adhering fully to Kimberley Process standards.</p>
+                </div>
+                <div class="feature-block">
+                    <div class="feature-icon-wrapper"><i class="fa-solid fa-pen-nib"></i></div>
+                    <h3>Custom Engraving</h3>
+                    <p>Complementary micro-laser narrative inscriptions mapping personal histories natively.</p>
+                </div>
+                <div class="feature-block">
+                    <div class="feature-icon-wrapper"><i class="fa-solid fa-eye"></i></div>
+                    <h3>Expert Gemologists</h3>
+                    <p>Evaluated rigorously by seasoned GIA-certified professionals overseeing every setting operation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="section-padding fade-in-element">
+        <div class="container">
+            <div class="section-header">
+                <h2>Client Reflections</h2>
+                <p>Shared expressions of absolute satisfaction</p>
+            </div>
+            <div class="testimonials-track">
+                <!-- Card 1 -->
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="testimonial-text">"The Aurelia Solitaire exceeded every metric of my high expectations. The architectural shimmer of the gold casing catches ambient glow brilliantly. Unparalleled customer white-glove treatment."</p>
+                    <img data-src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&h=150&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Client Victoria H." class="avatar lazy-img">
+                    <div class="client-name">Victoria H.</div>
+                </div>
+                <!-- Card 2 -->
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="testimonial-text">"Booking a remote video consultation was exceptionally seamless. Their head gemologist walked me systematically through choosing the precise diamond cut. Truly master-class approach."</p>
+                    <img data-src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Client David K." class="avatar lazy-img">
+                    <div class="client-name">David K.</div>
+                </div>
+                <!-- Card 3 -->
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p class="testimonial-text">"Breathtakingly gorgeous minimalist packaging housing an equally transcendent tennis bracelet. The weight balances beautifully on the wrist. I will cherish this forever."</p>
+                    <img data-src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Client Elena R." class="avatar lazy-img">
+                    <div class="client-name">Elena R.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Gallery Strip -->
+    <div class="instagram-strip">
+        <div class="insta-tile">
+            <img data-src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=400&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Instagram jewelry work" class="lazy-img">
+            <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+        </div>
+        <div class="insta-tile">
+            <img data-src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=400&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Instagram Ring Detail" class="lazy-img">
+            <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+        </div>
+        <div class="insta-tile">
+            <img data-src="https://images.unsplash.com/photo-1543294001-f7cbfe92237e?auto=format&fit=crop&w=400&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Instagram Display Aesthetic" class="lazy-img">
+            <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+        </div>
+        <div class="insta-tile">
+            <img data-src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=400&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Instagram Luxury Packaging" class="lazy-img">
+            <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+        </div>
+        <div class="insta-tile">
+            <img data-src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=400&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Instagram Diamond close up" class="lazy-img">
+            <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+        </div>
+        <div class="insta-tile">
+            <img data-src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=400&q=80" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'%3E%3C/svg%3E" alt="Instagram Client Wear" class="lazy-img">
+            <div class="insta-overlay"><i class="fa-brands fa-instagram"></i></div>
+        </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <section id="contact" class="newsletter-section section-padding">
+        <div class="container">
+            <div class="newsletter-box">
+                <h2>Join The Aurelia Society</h2>
+                <p>Register below to unlock early access privileges to singular collection capsules and receive 10% premium credit applied to your inaugural order.</p>
+                <form class="newsletter-form" id="newsletterForm" novalidate>
+                    <input type="email" id="newsletterEmail" placeholder="Enter your email address" aria-label="Email address signup" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+                <div class="trust-text">No spam. Unsubscribe anytime. Your details remain fully confidential.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="footer-logo">AURELIA</a>
+                    <p style="margin-top: 1rem; max-width: 280px;">Engineering the future of aspirational fine ornamentation via timeless generational architecture.</p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#collections">Collections</a></li>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Care</h4>
+                    <ul>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Sizing Guide</a></li>
+                        <li><a href="#">Lifetime Warranty Info</a></li>
+                        <li><a href="#">Ethical Sourcing Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul style="color: rgba(255,255,255,0.6);">
+                        <li style="margin-bottom: 1rem;"><i class="fa-solid fa-location-dot" style="color:var(--accent); margin-right: 8px;"></i> 712 Fifth Avenue,<br>New York, NY 10019</li>
+                        <li style="margin-bottom: 1rem;"><i class="fa-solid fa-phone" style="color:var(--accent); margin-right: 8px;"></i> +1 (800) 555-AURELIA</li>
+                        <li><i class="fa-solid fa-envelope" style="color:var(--accent); margin-right: 8px;"></i> concierge@aurelia.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="bottom-bar">
+                <div>&copy; 2026 AURELIA Inc. All Rights Reserved.</div>
+                <div class="payment-icons">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-paypal"></i>
+                    <i class="fa-brands fa-cc-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fixed/Sticky Elements -->
+    <a href="#collections" class="sticky-shop-cta" id="stickyCta">
+        <span>Shop Now</span> <i class="fa-solid fa-arrow-right-long"></i>
+    </a>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Exit-Intent/Delayed Modal -->
+    <div class="modal-overlay" id="exitModal">
+        <div class="modal-box">
+            <button class="close-modal" id="closeModal" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+            <h3>An Exclusive Invitation</h3>
+            <p>Do not forfeit your access path. Join our circle today to claim $100 luxury credit toward any signature diamond module selection.</p>
+            <form class="newsletter-form" id="modalForm" novalidate>
+                <input type="email" id="modalEmail" placeholder="Enter your elite email address" required>
+                <button type="submit">Claim Credit</button>
+            </form>
+            <div class="trust-text" style="margin-top: 1rem; color: var(--text-muted);">Valid for new members only. Limited seasonal issuance.</div>
+        </div>
+    </div>
+
+    <!-- --- JAVASCRIPT LOGIC --- -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- STATE MANAGEMENT (CART) ---
+            let cartCount = parseInt(localStorage.getItem('cartCount')) || 0;
+            const cartCountElement = document.getElementById('cartCount');
+            cartCountElement.textContent = cartCount;
+
+            // --- STICKY HEADER & SCROLL TRACKING ---
+            const headerWrapper = document.getElementById('headerWrapper');
+            const stickyCta = document.getElementById('stickyCta');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    headerWrapper.classList.add('header-scrolled');
+                } else {
+                    headerWrapper.classList.remove('header-scrolled');
+                }
+
+                // Show Sticky CTA after scrolling past Hero area
+                if (window.scrollY > window.innerHeight * 0.7) {
+                    stickyCta.classList.add('visible');
+                } else {
+                    stickyCta.classList.remove('visible');
+                }
+            });
+
+            // --- MOBILE MENU HAMBURGER ---
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            
+            menuToggle.addEventListener('click', () => {
+                menuToggle.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Close mobile menu when link clicked
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menuToggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+
+            // --- TOAST NOTIFICATIONS ---
+            const toastContainer = document.getElementById('toastContainer');
+            
+            function showToast(message) {
+                const toast = document.createElement('div');
+                toast.className = 'toast';
+                toast.innerHTML = `<i class="fa-solid fa-circle-check" style="color: var(--accent);"></i> <span>${message}</span>`;
+                toastContainer.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 400);
+                }, 3000);
+            }
+
+            // --- CART FUNCTIONALITY ---
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const productName = e.target.getAttribute('data-name');
+                    cartCount++;
+                    localStorage.setItem('cartCount', cartCount);
+                    cartCountElement.textContent = cartCount;
+                    showToast(`${productName} added securely to bag.`);
+                });
+            });
+
+            // --- WISHLIST TOGGLE ---
+            document.querySelectorAll('.wishlist-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const iconBtn = btn.closest('.wishlist-btn');
+                    iconBtn.classList.toggle('active');
+                    if (iconBtn.classList.contains('active')) {
+                        showToast("Saved securely to your curated wishlist.");
+                    }
+                });
+            });
+
+            // --- FORM VALIDATIONS ---
+            function validateEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            }
+
+            // Main Newsletter
+            document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const emailInput = document.getElementById('newsletterEmail');
+                if (validateEmail(emailInput.value)) {
+                    showToast("Membership confirmed. Welcome to Aurelia Society.");
+                    emailInput.value = '';
+                } else {
+                    showToast("Please input a valid luxury profile email.");
+                }
+            });
+
+            // Modal Newsletter
+            document.getElementById('modalForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const emailInput = document.getElementById('modalEmail');
+                if (validateEmail(emailInput.value)) {
+                    showToast("Credit allocated successfully. Check inbox.");
+                    document.getElementById('exitModal').classList.remove('active');
+                    emailInput.value = '';
+                } else {
+                    showToast("Verification failed. Provide valid structure.");
+                }
+            });
+
+            // --- LAZY LOADING IMAGES (INTERSECTION OBSERVER) ---
+            const lazyImages = document.querySelectorAll('.lazy-img');
+            
+            if ('IntersectionObserver' in window) {
+                const imageObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const image = entry.target;
+                            image.src = image.getAttribute('data-src');
+                            image.removeAttribute('data-src');
+                            imageObserver.unobserve(image);
+                        }
+                    });
+                });
+                lazyImages.forEach(image => imageObserver.observe(image));
+            } else {
+                // Fallback for older configurations
+                lazyImages.forEach(img => img.src = img.getAttribute('data-src'));
+            }
+
+            // --- ANIMATE ON SCROLL (FADE IN ELEMENTS) ---
+            const fadeElements = document.querySelectorAll('.fade-in-element');
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(el => fadeObserver.observe(el));
+
+            // --- TIME-DELAYED / EXIT-INTENT MODAL TRIGGER ---
+            const exitModal = document.getElementById('exitModal');
+            const closeModal = document.getElementById('closeModal');
+            
+            let modalTriggered = false;
+
+            function triggerModal() {
+                if (!modalTriggered) {
+                    exitModal.classList.add('active');
+                    modalTriggered = true;
+                }
+            }
+
+            // Trigger automatically after 30 seconds
+            setTimeout(triggerModal, 30000);
+
+            // Trigger on exit intent (mouse leaving top window pane boundary)
+            document.addEventListener('mouseleave', (e) => {
+                if (e.clientY < 20) {
+                    triggerModal();
+                }
+            });
+
+            closeModal.addEventListener('click', () => {
+                exitModal.classList.remove('active');
+            });
+
+            exitModal.addEventListener('click', (e) => {
+                if (e.target === exitModal) {
+                    exitModal.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
